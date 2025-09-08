@@ -15,3 +15,4 @@ D:\projects\APIs\S2\BlogWebSite\Blog.Inrastructure\obj\Debug\net8.0\ref\Blog.Inr
 D:\projects\APIs\S2\BlogWebSite\Blog.Inrastructure\bin\Debug\net8.0\Blog.Core.dll
 D:\projects\APIs\S2\BlogWebSite\Blog.Inrastructure\bin\Debug\net8.0\Blog.Core.pdb
 D:\projects\APIs\S2\BlogWebSite\Blog.Inrastructure\obj\Debug\net8.0\Blog.Inr.CCF22614.Up2Date
+D:\projects\APIs\S2\BlogWebSite\Blog.Inrastructure\obj\Debug\net8.0\Blog.Inrastructure.sourcelink.json
