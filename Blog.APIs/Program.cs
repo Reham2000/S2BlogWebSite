@@ -1,4 +1,6 @@
+using Blog.Core.Interfaces;
 using Blog.Inrastructure.Data;
+using Blog.Inrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +16,11 @@ builder.Services.AddSwaggerGen();
 // Database Connection
 builder.Services.AddDbContext<BlogDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("BlogDB")));
+
+// DI
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+
+
 
 var app = builder.Build();
 

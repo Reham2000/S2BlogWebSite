@@ -3,20 +3,24 @@
   "WorkspaceRootPath": "D:\\projects\\APIs\\S2\\BlogWebSite\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{43156342-BF3F-40E5-9DB7-33FC253B80E4}|Blog.APIs\\Blog.APIs.csproj|d:\\projects\\apis\\s2\\blogwebsite\\blog.apis\\controllers\\categoriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{43156342-BF3F-40E5-9DB7-33FC253B80E4}|Blog.APIs\\Blog.APIs.csproj|solutionrelative:blog.apis\\controllers\\categoriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{43156342-BF3F-40E5-9DB7-33FC253B80E4}|Blog.APIs\\Blog.APIs.csproj|d:\\projects\\apis\\s2\\blogwebsite\\blog.apis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{43156342-BF3F-40E5-9DB7-33FC253B80E4}|Blog.APIs\\Blog.APIs.csproj|solutionrelative:blog.apis\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|d:\\projects\\apis\\s2\\blogwebsite\\blog.core\\interfaces\\ipostservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|solutionrelative:blog.core\\interfaces\\ipostservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|d:\\projects\\apis\\s2\\blogwebsite\\blog.core\\dtos\\postdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|solutionrelative:blog.core\\dtos\\postdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{993245B9-33FF-4E00-94D3-3076CD8254BF}|Blog.Inrastructure\\Blog.Inrastructure.csproj|d:\\projects\\apis\\s2\\blogwebsite\\blog.inrastructure\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{993245B9-33FF-4E00-94D3-3076CD8254BF}|Blog.Inrastructure\\Blog.Inrastructure.csproj|solutionrelative:blog.inrastructure\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|d:\\projects\\apis\\s2\\blogwebsite\\blog.core\\interfaces\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|solutionrelative:blog.core\\interfaces\\icategoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|d:\\projects\\apis\\s2\\blogwebsite\\blog.core\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|solutionrelative:blog.core\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|d:\\projects\\apis\\s2\\blogwebsite\\blog.core\\dtos\\categorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6943DA94-D100-4BBB-B16C-73B6487F94F3}|Blog.Core\\Blog.Core.csproj|solutionrelative:blog.core\\dtos\\categorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -25,64 +29,84 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedHeight": 256,
-          "SelectedChildIndex": 0,
+          "DockedHeight": 295,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PostDTo.cs",
+              "DocumentMoniker": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\DTos\\PostDTo.cs",
+              "RelativeDocumentMoniker": "Blog.Core\\DTos\\PostDTo.cs",
+              "ToolTip": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\DTos\\PostDTo.cs",
+              "RelativeToolTip": "Blog.Core\\DTos\\PostDTo.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA8wBkAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T18:42:38.377Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IPostService.cs",
+              "DocumentMoniker": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\Interfaces\\IPostService.cs",
+              "RelativeDocumentMoniker": "Blog.Core\\Interfaces\\IPostService.cs",
+              "ToolTip": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\Interfaces\\IPostService.cs",
+              "RelativeToolTip": "Blog.Core\\Interfaces\\IPostService.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwA4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T18:41:24.925Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.APIs\\Program.cs",
+              "RelativeDocumentMoniker": "Blog.APIs\\Program.cs",
+              "ToolTip": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.APIs\\Program.cs",
+              "RelativeToolTip": "Blog.APIs\\Program.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAABQAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T16:33:56.261Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "CategoriesController.cs",
+              "DocumentMoniker": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.APIs\\Controllers\\CategoriesController.cs",
+              "RelativeDocumentMoniker": "Blog.APIs\\Controllers\\CategoriesController.cs",
+              "ToolTip": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.APIs\\Controllers\\CategoriesController.cs",
+              "RelativeToolTip": "Blog.APIs\\Controllers\\CategoriesController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAA1wOUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-09T16:16:14.124Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "CategoryService.cs",
               "DocumentMoniker": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Inrastructure\\Services\\CategoryService.cs",
               "RelativeDocumentMoniker": "Blog.Inrastructure\\Services\\CategoryService.cs",
               "ToolTip": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Inrastructure\\Services\\CategoryService.cs",
               "RelativeToolTip": "Blog.Inrastructure\\Services\\CategoryService.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAowB0AAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAABIAAAAAAAAAAAA0wBYAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-05T08:44:43.619Z",
+              "WhenOpened": "2025-09-09T16:08:30.619Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CategoryDTo.cs",
-              "DocumentMoniker": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\DTos\\CategoryDTo.cs",
-              "RelativeDocumentMoniker": "Blog.Core\\DTos\\CategoryDTo.cs",
-              "ToolTip": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\DTos\\CategoryDTo.cs",
-              "RelativeToolTip": "Blog.Core\\DTos\\CategoryDTo.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAIwAwAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-05T08:40:40.114Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Category.cs",
-              "DocumentMoniker": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\Models\\Category.cs",
-              "RelativeDocumentMoniker": "Blog.Core\\Models\\Category.cs",
-              "ToolTip": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\Models\\Category.cs",
-              "RelativeToolTip": "Blog.Core\\Models\\Category.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAABEAAABIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-05T08:37:58.917Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ICategoryService.cs",
-              "DocumentMoniker": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\Interfaces\\ICategoryService.cs",
-              "RelativeDocumentMoniker": "Blog.Core\\Interfaces\\ICategoryService.cs",
-              "ToolTip": "D:\\projects\\APIs\\S2\\BlogWebSite\\Blog.Core\\Interfaces\\ICategoryService.cs",
-              "RelativeToolTip": "Blog.Core\\Interfaces\\ICategoryService.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAzwAoAAAAlAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-05T08:29:37.518Z"
             }
           ]
         },
         {
-          "DockedHeight": 55,
+          "DockedHeight": 16,
           "SelectedChildIndex": -1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"

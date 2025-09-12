@@ -13,6 +13,8 @@ namespace Blog.Inrastructure.Services
 {
     public class CategoryService : ICategoryService
     {
+
+        // DI
         private readonly BlogDbContext _context;
         public CategoryService(BlogDbContext context)
         {
@@ -29,30 +31,54 @@ namespace Blog.Inrastructure.Services
             //});
             return Categories;
         }
-
-        public Task<Category> GetByIdAsync(int id)
+        public async Task<Category> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return await _context.Categories.FindAsync(id);
+            //return await _context.Categories.FirstAsync(c => c.Id == id);
+            //return await _context.Categories.FirstOrDefaultAsync(c => c.Id == id);
+            //return await _context.Categories.SingleAsync(c => c.Id == id);
+            //return await _context.Categories.SingleOrDefaultAsync(c => c.Id == id);
         }
-        public Task<Category> CreateAsync(CategoryDTo category)
+        public async Task<Category> CreateAsync(CategoryDTo category)
         {
-            throw new NotImplementedException();
+            var Category = new Category
+            {
+                Name = category.Name,
+            };
+            await _context.Categories.AddAsync(Category);
+            await _context.SaveChangesAsync();
+            return Category;
+        }
+        public async Task<bool> UpdateAsync(int id, CategoryDTo category)
+        {
+            //var OldCateory = await _context.Categories.FindAsync(id);
+            var OldCateory = await GetByIdAsync(id);
+            if(OldCateory is null)
+                return false;
+            OldCateory.Name = category.Name;
+            _context.Categories.Update(OldCateory);
+            await _context.SaveChangesAsync();
+            return true;
         }
 
-
-
-        public Task<bool> UpdateAsync(int id, CategoryDTo category)
+        public async Task<bool> UpdateAsync(CategoryDTo category)
         {
-            throw new NotImplementedException();
+            var OldCategory = await GetByIdAsync(category.Id);
+            if(OldCategory is null)
+                return false;
+            OldCategory.Name = category.Name;
+            _context.Categories.Update(OldCategory);
+            await _context.SaveChangesAsync();
+            return true;
         }
-
-        public Task<bool> UpdateAsync(CategoryDTo category)
+        public async Task<bool> DeleteAsync(int id)
         {
-            throw new NotImplementedException();
-        }
-        public Task<bool> DeleteAsync(int id)
-        {
-            throw new NotImplementedException();
+            var Category  = await GetByIdAsync(id);
+            if(Category is null)
+                return false;
+            _context.Categories.Remove(Category);
+            await _context.SaveChangesAsync();
+            return true;
         }
     }
 }
