@@ -17,8 +17,11 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<BlogDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("BlogDB")));
 
-// DI
+// DI  request life Time
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+//builder.Services.AddSingleton<ICategoryService, CategoryService>();
+//builder.Services.AddTransient<ICategoryService, CategoryService>();
+builder.Services.AddScoped(typeof(IGinaricRepository<>), typeof(GinaricRepository<>));
 
 
 
