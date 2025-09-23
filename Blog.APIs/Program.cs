@@ -15,14 +15,17 @@ builder.Services.AddSwaggerGen();
 
 // Database Connection
 builder.Services.AddDbContext<BlogDbContext>(options =>
-options.UseSqlServer(builder.Configuration.GetConnectionString("BlogDB")));
+options
+//.UseLazyLoadingProxies()
+.UseSqlServer(builder.Configuration.GetConnectionString("BlogDB"))
+);
 
 // DI  request life Time
-builder.Services.AddScoped<ICategoryService, CategoryService>();
+//builder.Services.AddScoped<ICategoryService, CategoryService>();
 //builder.Services.AddSingleton<ICategoryService, CategoryService>();
 //builder.Services.AddTransient<ICategoryService, CategoryService>();
-builder.Services.AddScoped(typeof(IGinaricRepository<>), typeof(GinaricRepository<>));
-
+//builder.Services.AddScoped(typeof(IGinaricRepository<>), typeof(GinaricRepository<>));
+builder.Services.AddScoped<IUnitOfWork,UnitOfWork>();
 
 
 var app = builder.Build();

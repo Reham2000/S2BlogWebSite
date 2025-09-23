@@ -407,6 +407,18 @@
         }
       }
     },
+    "/api/Posts/NewAll": {
+      "get": {
+        "tags": [
+          "Posts"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Posts/{id}": {
       "get": {
         "tags": [

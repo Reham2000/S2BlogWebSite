@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -24,10 +25,10 @@ namespace Blog.Inrastructure.Services
 
         
 
-        public async Task<IEnumerable<TableModel>> GetAllAsync()
-        {
-            return await _myTable.ToListAsync();
-        }
+        //public async Task<IEnumerable<TableModel>> GetAllAsync()
+        //{
+        //    return await _myTable.ToListAsync();
+        //}
 
         public async Task<TableModel> GetByIdAsync(int id)
         {
@@ -38,10 +39,10 @@ namespace Blog.Inrastructure.Services
             await _myTable.AddAsync(model);
         }
 
-        public async Task SaveAsync()
-        {
-            await _context.SaveChangesAsync();
-        }
+        //public async Task SaveAsync()
+        //{
+        //    await _context.SaveChangesAsync();
+        //}
 
         public void Update(TableModel model)
         {
@@ -51,6 +52,21 @@ namespace Blog.Inrastructure.Services
         public void Delete(TableModel model)
         {
             _myTable.Remove(model);
+        }
+
+        public async Task<IEnumerable<TableModel>> GetAllAsync(
+            Expression<Func<TableModel, bool>> predicate = null,
+            IEnumerable<Expression<Func<TableModel, object>>> includes = null)
+        {
+            IQueryable<TableModel> query = _myTable;
+            // Select * From myTable 
+            if(predicate is not null)
+                query = query.Where(predicate);
+            // Select * From myTable where (condation)
+            if(includes is not null)
+                foreach(var include in includes)
+                    query.Include(include);
+            return await query.ToListAsync();
         }
     }
 }

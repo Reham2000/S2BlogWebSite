@@ -22,7 +22,11 @@ namespace Blog.Inrastructure.Services
         }
         public async Task<IEnumerable<Category>> GetAllAsync()
         {
-            var Categories = await _context.Categories.ToListAsync();
+            var Categories = await _context.Categories
+                .Include(c => c.Posts)
+                .ThenInclude(p => p.User)
+                .Where(c => c.Id == 4)
+                .ToListAsync();
             //var Categories =  _context.Categories.Select(c => new Category
             //{
             //    Name = c.Name,
@@ -33,11 +37,15 @@ namespace Blog.Inrastructure.Services
         }
         public async Task<Category> GetByIdAsync(int id)
         {
-            return await _context.Categories.FindAsync(id);
+            //return await _context.Categories.FindAsync(id);
             //return await _context.Categories.FirstAsync(c => c.Id == id);
             //return await _context.Categories.FirstOrDefaultAsync(c => c.Id == id);
             //return await _context.Categories.SingleAsync(c => c.Id == id);
             //return await _context.Categories.SingleOrDefaultAsync(c => c.Id == id);
+            var Category = await _context.Categories.FindAsync(id);
+            await _context.Entry(Category).Collection(c => c.Posts).LoadAsync();
+            return Category;
+        
         }
         public async Task<Category> CreateAsync(CategoryDTo category)
         {

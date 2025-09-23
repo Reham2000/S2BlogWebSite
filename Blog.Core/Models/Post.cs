@@ -24,14 +24,14 @@ namespace Blog.Core.Models
         // UserId
         [ForeignKey("User")]
         public int UserId { get; set; }
-        public User User { get; set; }
+        public virtual User User { get; set; }
         // CategoryId
         [ForeignKey("Category")]
         public int CategoryId  { get; set; }
-        public Category Category { get; set; }
+        public virtual Category Category { get; set; }
 
 
-        public ICollection<Comment> Comments { get; set; } =   new List<Comment>();
+        public virtual ICollection<Comment> Comments { get; set; } =   new List<Comment>();
 
 
     }

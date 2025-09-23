@@ -12,19 +12,21 @@ namespace Blog.APIs.Controllers
     {
         // Categories Services
         // DI
-        private readonly ICategoryService _categoryService;
-        public CategoriesController(ICategoryService categoryService)
-        {
-            _categoryService = categoryService;
-        }
-
+        //private readonly ICategoryService _categoryService;
+        //public CategoriesController(ICategoryService categoryService)
+        //{
+        //    _categoryService = categoryService;
+        //}
+        private readonly IUnitOfWork _unitOfWork;
+        public CategoriesController(IUnitOfWork unitOfWork)
+        { _unitOfWork = unitOfWork; }
         [HttpGet] // api/categories
         public async Task<IActionResult> GetAll()
         {
 
             try
             {
-                var Categories = await _categoryService.GetAllAsync();
+                var Categories = await _unitOfWork.CategoryService.GetAllAsync();
                 if (Categories is null || !Categories.Any())
                 {
                     return NotFound(new
@@ -38,7 +40,22 @@ namespace Blog.APIs.Controllers
                 {
                     StatusCode = StatusCodes.Status200OK,
                     Message = "Categoriries retrived successfully",
-                    Data = Categories
+                    Data = Categories.Select(category => new 
+                    {
+                         Id = category.Id,
+                         Name = category.Name,
+                         Posts = category.Posts.Select(post => new 
+                         {
+                             PostId = post.PostId,
+                             Title = post.Title,
+                             Content = post.Content,
+                             CreatedAt = post.CreatedAt,
+                             UserId = post.UserId,
+                             UserName = post.User.UserName
+
+
+                         })
+                    })
                 });
             } catch (Exception ex)
             {
@@ -60,7 +77,7 @@ namespace Blog.APIs.Controllers
         {
             try
             {
-                var Category = await _categoryService.GetByIdAsync(id);
+                var Category = await _unitOfWork.CategoryService.GetByIdAsync(id);
                 if (Category is null)
                 {
                     return NotFound(new
@@ -73,7 +90,22 @@ namespace Blog.APIs.Controllers
                 {
                     StatusCode = StatusCodes.Status200OK,
                     Message = "Category Retrived Successfully",
-                    Data = Category
+                    Data = new 
+                    {
+                        Id = Category.Id,
+                        Name = Category.Name,
+                        Posts = Category.Posts.Select(post => new
+                        {
+                            PostId = post.PostId,
+                            Title = post.Title,
+                            Content = post.Content,
+                            CreatedAt = post.CreatedAt,
+                            UserId = post.UserId,
+                            UserName = post.User.UserName
+
+
+                        })
+                    }
                 });
 
             } catch (Exception ex)
@@ -98,11 +130,26 @@ namespace Blog.APIs.Controllers
                         Errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage),
                         StatusCode = StatusCodes.Status400BadRequest
                     });
-                var Category = await _categoryService.CreateAsync(categoryDTo);
+                var Category = await _unitOfWork.CategoryService.CreateAsync(categoryDTo);
                 return StatusCode(StatusCodes.Status201Created, new
                 {
                     Message = "Category Created Successfully",
-                    Data = Category,
+                    Data = new
+                    {
+                        Id = Category.Id,
+                        Name = Category.Name,
+                        Posts = Category.Posts.Select(post => new
+                        {
+                            PostId = post.PostId,
+                            Title = post.Title,
+                            Content = post.Content,
+                            CreatedAt = post.CreatedAt,
+                            UserId = post.UserId,
+                            UserName = post.User.UserName
+
+
+                        })
+                    },
                     StatusCode = StatusCodes.Status201Created
                 });
             }
@@ -122,18 +169,18 @@ namespace Blog.APIs.Controllers
         {
             try
             {
-                var OldCategory = await _categoryService.GetByIdAsync(id);
+                var OldCategory = await _unitOfWork.CategoryService.GetByIdAsync(id);
                 if (OldCategory is null)
                     return BadRequest(new
                     {
                         Message = $"Category With ID {id} Not Found",
                         StatusCode = StatusCodes.Status400BadRequest
                     });
-                if (await _categoryService.UpdateAsync(id,categoryDTo))
+                if (await _unitOfWork.CategoryService.UpdateAsync(id,categoryDTo))
                     return Ok(new
                     {
                         Message = "Category Updated Successfully",
-                        Data = await _categoryService.GetByIdAsync(id),
+                        Data = await _unitOfWork.CategoryService.GetByIdAsync(id),
                         StatusCode = StatusCodes.Status200OK
                     });
                 else
@@ -158,18 +205,18 @@ namespace Blog.APIs.Controllers
         {
             try
             {
-                var OldCategory = await _categoryService.GetByIdAsync(categoryDTo.Id);
+                var OldCategory = await _unitOfWork.CategoryService.GetByIdAsync(categoryDTo.Id);
                 if (OldCategory is null)
                     return BadRequest(new
                     {
                         Message = $"Category With ID {categoryDTo.Id} Not Found",
                         StatusCode = StatusCodes.Status400BadRequest
                     });
-                if (await _categoryService.UpdateAsync(categoryDTo))
+                if (await _unitOfWork.CategoryService.UpdateAsync(categoryDTo))
                     return Ok(new
                     {
                         Message = "Category Updated Successfully",
-                        Data = await _categoryService.GetByIdAsync(categoryDTo.Id),
+                        Data = await _unitOfWork.CategoryService.GetByIdAsync(categoryDTo.Id),
                         StatusCode = StatusCodes.Status200OK
                     });
                 else
@@ -196,25 +243,40 @@ namespace Blog.APIs.Controllers
         {
             try
             {
-                var Category = await _categoryService.GetByIdAsync(id);
+                var Category = await _unitOfWork.CategoryService.GetByIdAsync(id);
                 if (Category is null)
                     return NotFound(new
                     {
                         Message = "Category Not Found",
                         StatusCode = StatusCodes.Status404NotFound
                     });
-                if (await _categoryService.DeleteAsync(id))
+                if (await _unitOfWork.CategoryService.DeleteAsync(id))
                     return Ok(new
                     {
                         Message = "Category Deleted Successfully",
-                        OldData =Category ,
+                        OldData = new
+                        {
+                            Id = Category.Id,
+                            Name = Category.Name,
+                            Posts = Category.Posts.Select(post => new
+                            {
+                                PostId = post.PostId,
+                                Title = post.Title,
+                                Content = post.Content,
+                                CreatedAt = post.CreatedAt,
+                                UserId = post.UserId,
+                                UserName = post.User.UserName
+
+
+                            })
+                        } ,
                         StatusCode = StatusCodes.Status200OK
                     });
                 else
                     return BadRequest(new
                     {
                         Message = "Category Not Deleted ",
-                        Data = await _categoryService.GetByIdAsync(id),
+                        Data = await _unitOfWork.CategoryService.GetByIdAsync(id),
                         StatusCode = StatusCodes.Status400BadRequest
                     });
             }

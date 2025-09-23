@@ -283,5 +283,15 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Blog.APIs.Controllers.PostsController",
+    "Method": "GetAll2",
+    "RelativePath": "api/Posts/NewAll",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
   }
 ]

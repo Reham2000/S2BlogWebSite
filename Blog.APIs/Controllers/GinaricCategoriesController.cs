@@ -11,18 +11,20 @@ namespace Blog.APIs.Controllers
     public class GinaricCategoriesController : ControllerBase
     {
         // DI
-        private readonly IGinaricRepository<Category> _category;
-        public GinaricCategoriesController(IGinaricRepository<Category> category)
-        {
-            _category = category;
-        }
-
+        //private readonly IGinaricRepository<Category> _category;
+        //public GinaricCategoriesController(IGinaricRepository<Category> category)
+        //{
+        //    _category = category;
+        //}
+        private readonly IUnitOfWork _unitOfWork;
+        public GinaricCategoriesController(IUnitOfWork unitOfWork)
+        { _unitOfWork = unitOfWork; }
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             try
             {
-                var Categories = await _category.GetAllAsync();
+                var Categories = await _unitOfWork.Categories.GetAllAsync();
                 if(Categories == null || !Categories.Any())
                     return NotFound(new
                     {
@@ -34,7 +36,22 @@ namespace Blog.APIs.Controllers
                 {
                     StatusCode = 200,
                     Message = "Data Retrived Successfully",
-                    Data = Categories
+                    Data = Categories.Select(category => new 
+                    {
+                        Id = category.Id,
+                        Name = category.Name,
+                        Posts = category.Posts.Select(post => new
+                        {
+                            PostId = post.PostId,
+                            Title = post.Title,
+                            Content = post.Content,
+                            CreatedAt = post.CreatedAt,
+                            UserId = post.UserId,
+                            UserName = post.User.UserName
+
+
+                        })
+                    })
                 });
 
             }catch(Exception ex)
@@ -52,7 +69,7 @@ namespace Blog.APIs.Controllers
         {
             try
             {
-                var Category = await _category.GetByIdAsync(id);
+                var Category = await _unitOfWork.Categories.GetByIdAsync(id);
                 if (Category is null)
                     return NotFound(new
                     {
@@ -63,7 +80,22 @@ namespace Blog.APIs.Controllers
                 {
                     StatusCode = 200,
                     Message = "Data Retrived Successfully",
-                    Data = Category
+                    Data = new
+                    {
+                        Id = Category.Id,
+                        Name = Category.Name,
+                        Posts = Category.Posts.Select(post => new
+                        {
+                            PostId = post.PostId,
+                            Title = post.Title,
+                            Content = post.Content,
+                            CreatedAt = post.CreatedAt,
+                            UserId = post.UserId,
+                            UserName = post.User.UserName
+
+
+                        })
+                    }
                 });
             }
             catch (Exception ex)
@@ -88,9 +120,9 @@ namespace Blog.APIs.Controllers
                     Name = categoryDTo.Name,
                 };
                 // Add
-                await _category.CreateAsync(Category);
+                await _unitOfWork.Categories.CreateAsync(Category);
                 // Save
-                await _category.SaveAsync();
+                await _unitOfWork.SaveAsync();
                 return StatusCode(201, new
                 {
                     StatusCode = 201,

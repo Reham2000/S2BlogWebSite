@@ -11,15 +11,18 @@ namespace Blog.APIs.Controllers
     public class CommentsController : ControllerBase
     {
         // DI
-        private readonly IGinaricRepository<Comment> _comment;
-        public CommentsController(IGinaricRepository<Comment> comment)
-        { _comment = comment; }
+        //private readonly IGinaricRepository<Comment> _comment;
+        //public CommentsController(IGinaricRepository<Comment> comment)
+        //{ _comment = comment; }
+        private readonly IUnitOfWork _unitOfWork;
+        public CommentsController(IUnitOfWork unitOfWork)
+        { _unitOfWork = unitOfWork; }
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             try
             {
-                var Data = await _comment.GetAllAsync();
+                var Data = await _unitOfWork.Comments.GetAllAsync();
                 if (Data == null || !Data.Any())
                     return NotFound(new
                     {
@@ -31,7 +34,16 @@ namespace Blog.APIs.Controllers
                 {
                     StatusCode = 200,
                     Message = "Data Retrived Successfully",
-                    Data = Data
+                    Data = Data.Select(c => new 
+                    {
+                        Id = c.Id,
+                        Content = c.Content,
+                        CreatedAt = c.CreatedAt,
+                        PostId = c.PostId,  
+                        PostTitle = c.Post,
+                        UserId = c.UserId,
+                        UserName = c.User.UserName,
+                    })
                 });
 
             }
@@ -50,7 +62,7 @@ namespace Blog.APIs.Controllers
         {
             try
             {
-                var Data = await _comment.GetByIdAsync(id);
+                var Data = await _unitOfWork.Comments.GetByIdAsync(id);
                 if (Data is null)
                     return NotFound(new
                     {
@@ -61,7 +73,16 @@ namespace Blog.APIs.Controllers
                 {
                     StatusCode = 200,
                     Message = "Data Retrived Successfully",
-                    Data = Data
+                    Data = new
+                    {
+                        Id = Data.Id,
+                        Content = Data.Content,
+                        CreatedAt = Data.CreatedAt,
+                        PostId = Data.PostId,
+                        PostTitle = Data.Post,
+                        UserId = Data.UserId,
+                        UserName = Data.User.UserName,
+                    }
                 });
             }
             catch (Exception ex)
@@ -96,9 +117,9 @@ namespace Blog.APIs.Controllers
                     PostId = CommentDTo.PostId
                 };
                 // add data
-                await _comment.CreateAsync(Item);
+                await _unitOfWork.Comments.CreateAsync(Item);
                 // save
-                await _comment.SaveAsync();
+                await _unitOfWork.SaveAsync();
                 // return Response
                 return StatusCode(201, new
                 {
@@ -130,7 +151,7 @@ namespace Blog.APIs.Controllers
                         StatusCode = StatusCodes.Status400BadRequest
                     });
                 // Convert to Db Model
-                var OldItem = await _comment.GetByIdAsync(CommentDTo.PostId);
+                var OldItem = await _unitOfWork.Comments.GetByIdAsync(CommentDTo.PostId);
                 if (OldItem == null)
                     return NotFound(new
                     {
@@ -141,8 +162,8 @@ namespace Blog.APIs.Controllers
                 // Set New values
                 OldItem.Content = CommentDTo.Content;
                 // update
-                _comment.Update(OldItem);
-                await _comment.SaveAsync();
+                _unitOfWork.Comments.Update(OldItem);
+                await _unitOfWork.SaveAsync();
                 return NoContent();
             }
             catch (Exception ex)
@@ -160,7 +181,7 @@ namespace Blog.APIs.Controllers
         {
             try
             {
-                var Item = await _comment.GetByIdAsync(id);
+                var Item = await _unitOfWork.Comments.GetByIdAsync(id);
                 if (Item is null)
                     return NotFound(new
                     {
@@ -168,8 +189,8 @@ namespace Blog.APIs.Controllers
                         Message = "No Data Found",
 
                     });
-                _comment.Delete(Item);
-                await _comment.SaveAsync();
+                _unitOfWork.Comments.Delete(Item);
+                await _unitOfWork.SaveAsync();
                 return NoContent();
             }
             catch (Exception ex)
