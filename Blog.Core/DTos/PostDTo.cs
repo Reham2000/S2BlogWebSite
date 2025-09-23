@@ -21,7 +21,7 @@ namespace Blog.Core.DTos
 
         // Relations
         // UserId
-        public int UserId { get; set; }
+        public string UserId { get; set; }
         // CategoryId
         public int CategoryId { get; set; }
 

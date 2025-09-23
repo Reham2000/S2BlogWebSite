@@ -1,4 +1,5 @@
 ﻿using Blog.Core.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Blog.Inrastructure.Data
 {
-    public class BlogDbContext : DbContext
+    public class BlogDbContext : IdentityDbContext<User>
     {
         public BlogDbContext(DbContextOptions<BlogDbContext> options) : base(options)
         {

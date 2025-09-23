@@ -23,7 +23,7 @@ namespace Blog.Core.Models
         // Relations
         // UserId
         [ForeignKey("User")]
-        public int UserId { get; set; }
+        public string UserId { get; set; }
         public virtual User User { get; set; }
         // CategoryId
         [ForeignKey("Category")]

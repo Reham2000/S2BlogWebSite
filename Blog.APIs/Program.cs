@@ -1,6 +1,8 @@
 using Blog.Core.Interfaces;
+using Blog.Core.Models;
 using Blog.Inrastructure.Data;
 using Blog.Inrastructure.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,6 +21,10 @@ options
 //.UseLazyLoadingProxies()
 .UseSqlServer(builder.Configuration.GetConnectionString("BlogDB"))
 );
+
+// add identity
+builder.Services.AddIdentity<User,IdentityRole>()
+    .AddEntityFrameworkStores<BlogDbContext>();
 
 // DI  request life Time
 //builder.Services.AddScoped<ICategoryService, CategoryService>();
